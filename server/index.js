@@ -34,11 +34,21 @@ app.use('/api/app', session, require('./routes/app'));
 app.use('/api', (req, res) => res.status(404).json({ error: 'no_route', message: 'Not an endpoint.' }));
 
 // static site and client-side routes
+// Every deploy gets its own asset path (/a/<build>/...), so browsers never mix an old
+// script or stylesheet with a new page. Versioned assets are cached for a year;
+// the page itself and unversioned files are always revalidated.
 const pub = path.join(__dirname, '..', 'public');
-app.use(express.static(pub, { maxAge: '1h', index: false }));
+const BUILD = (process.env.RENDER_GIT_COMMIT || Date.now().toString(36)).slice(0, 10);
+const html = require('fs').readFileSync(path.join(pub, 'index.html'), 'utf8')
+  .replace('href="/styles.css"', `href="/a/${BUILD}/styles.css"`)
+  .replace(/src="\/js\//g, `src="/a/${BUILD}/js/`);
+const sendPage = (res, status = 200) => res.status(status).set('Cache-Control', 'no-cache').type('html').send(html);
+app.use('/a/:build', (req, res, next) => req.params.build === BUILD ? next() : res.redirect(302, req.originalUrl.replace(`/a/${req.params.build}`, `/a/${BUILD}`)),
+  express.static(pub, { maxAge: '365d', immutable: true, index: false }));
+app.use(express.static(pub, { index: false, setHeaders: res => res.set('Cache-Control', 'no-cache') }));
 const pages = ['/', '/sign-in', '/landholder', '/builder', '/department', '/time-machine', '/about'];
-app.get(pages, session, (req, res) => res.sendFile(path.join(pub, 'index.html')));
-app.use((req, res) => res.status(404).sendFile(path.join(pub, 'index.html')));
+app.get(pages, session, (req, res) => sendPage(res));
+app.use((req, res) => sendPage(res, 404));
 
 app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'server_error', message: 'Something went wrong.' }); });
 
