@@ -2,16 +2,15 @@
 
 A working, deployable model of the **Land Record Access Licence** proposed for the Revenue & Disaster Management Department, Government of Assam (ICH Policy Hackathon 2027, Problem Statement 2, "Land records as public rails").
 
-It is a real website with a real API, not a mock-up:
+It is a real website with a working gateway behind it, not a mock-up. The pages show results in plain language; the REST API under `/api/v1` stays available for technical testing but is not shown in the interface. A light and dark theme switch sits in the header.
 
 | Page | What it does |
 |---|---|
-| `/` | Landing page, live sandbox stats, and an 11-step guided tour that drives the whole loop with real API calls |
+| `/` | Landing page, live sandbox stats, and an 11-step guided tour that drives the whole loop with live requests |
 | `/landholder` | Landholder app: plots, requests in Assamese or Bengali, approval with a one-time code or at the Circle Office counter, "who viewed my land", withdrawal, alerts, grievances |
 | `/builder` | Portal for banks, fintechs, legal-tech and government apps: licence, API key, consent requests limited by purpose, signed answers, signature checks, certification for sandbox applicants, misuse attempts |
 | `/department` | Officer console: KPIs, public licensee register, alerts and the sanctions ladder, officer review for tribal belts and blocks, hash-chained audit log with tamper test, grievances |
 | `/time-machine` | Rebuilds the record on any date since 1996 from a dated event ledger, with lineage, gaps, contradictions and source extracts |
-| `/developers` | API reference with curl commands carrying your key, the purpose table, and a live log of every call in your sandbox |
 | `/about` | What is real and what is invented |
 
 **Data.** Village names (Census 2011), revenue circles, land units, land classes, patta types and the ULPIN format are real. Every person, plot number, order number and organisation is invented. Organisations carry "(demo)". Nothing is scraped from Dharitree.
@@ -76,7 +75,7 @@ Paste the whole output, line breaks included, as `SIGNING_KEY_PEM`.
 
 ## Use the API from a terminal
 
-Sign in as a builder on `/builder`, copy the key, then:
+API keys are no longer shown in the interface. To test from a terminal, read a key for your sandbox from the app API while signed in as a builder (`GET /api/app/builder` returns `apiKey`), then:
 
 ```bash
 export BASE="https://<your-app>.onrender.com/api/v1"
@@ -102,7 +101,7 @@ curl "$BASE/search?name=Rupa%20Gogoi" -H "Authorization: Bearer $LRR_KEY"       
 curl "$BASE/records/AS08NL3104G318" -H "Authorization: Bearer $LRR_KEY"            # 403, no consent
 ```
 
-An API key belongs to the sandbox it was issued in, so calls from your terminal act on the same sandbox as your browser: approve in the browser, fetch from the terminal, and watch every call appear in the log on `/developers`.
+An API key belongs to the sandbox it was issued in, so calls from your terminal act on the same sandbox as your browser: approve in the browser, fetch from the terminal.
 
 ## How it is built
 

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Noto+Sans+Bengali:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script src="/js/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
@@ -23,9 +24,10 @@
       <a href="/builder" data-link>Banks &amp; startups</a>
       <a href="/department" data-link>Department</a>
       <a href="/time-machine" data-link>Time Machine</a>
-      <a href="/developers" data-link>Developers</a>
+      <a href="/about" data-link>About</a>
     </nav>
     <div class="who" id="who"></div>
+    <button class="theme" id="themeBtn" data-act="theme" aria-label="Switch theme" title="Switch theme"><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <button class="menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
   <div class="demo-strip"><div class="wrap"><span>Pilot demo with invented people and organisations · your own sandbox</span><span class="clock">Demo date <b id="clock">…</b> <button class="link" data-act="clock3">+3 days</button> <button class="link" data-act="reset">Reset</button></span></div></div>
@@ -35,7 +37,7 @@
   <div class="wrap cols">
     <div><b>Land Record Rails</b><p>A working model of the Land Record Access Licence proposed for the Government of Assam’s Revenue &amp; Disaster Management Department, ICH Policy Hackathon 2027, Problem Statement 2.</p></div>
     <div><b>Explore</b><a href="/landholder" data-link>Landholder app</a><a href="/builder" data-link>Builder portal</a><a href="/department" data-link>Department console</a><a href="/time-machine" data-link>Time Machine</a></div>
-    <div><b>Build</b><a href="/developers" data-link>API reference</a><a href="/.well-known/jwks.json">Public signing key</a><a href="/about" data-link>What is real here</a></div>
+    <div><b>More</b><a href="/about" data-link>What is real here</a><a href="/" data-act="tourStart">Take the guided tour</a><a href="/sign-in" data-link>Sign in as any role</a></div>
   </div>
   <div class="wrap fine">All landholders, plots, order numbers and organisations are invented. Village names, land units and land classes are real. Not an official Government of Assam service.</div>
 </footer>

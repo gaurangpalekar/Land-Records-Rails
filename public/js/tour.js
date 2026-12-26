@@ -1,4 +1,4 @@
-// Guided tour: eleven steps that play the whole loop with real API calls.
+// Guided tour: eleven steps that play the whole loop with live requests.
 import { $, esc, app, v1, http, store, signIn, builderKey, toast } from './lib.js';
 
 const SS = { get: k => { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch {} } };
@@ -11,7 +11,7 @@ const as = async (role, id) => { const p = store.session?.persona; if (!p || (ro
 async function rupaPending() { await as('holder', 'H1'); return (await app.get('/holder')).body.requests.find(r => r.status === 'Pending' && /Brahmaputra/.test(r.org)); }
 
 const STEPS = [
-  { t: 'A bank asks for consent', x: 'Brahmaputra Rural Bank (demo) wants to check Rupa Gogoi’s plot for a crop loan. It calls POST /api/v1/consent/requests with its API key. Only the fields the crop-loan purpose allows can be asked for.',
+  { t: 'A bank asks for consent', x: 'Brahmaputra Rural Bank (demo) wants to check Rupa Gogoi’s plot for a crop loan. It sends a consent request through the gateway. Only the fields the crop-loan purpose allows can be asked for.',
     run: async () => {
       const k = await builderKey('L1');
       if (!done().req) { const r = await v1(store.key, 'POST', '/consent/requests', { purpose: 'P01', ulpin: 'AS08NL3104G318', holder_mobile: '98XXXXX214', fields: ['ulpin', 'location', 'area', 'land_class', 'is_recorded_holder', 'charges', 'pending'], hours: 72 }); store.lastResp = { label: 'Consent request', ...r }; mark('req'); }
@@ -24,18 +24,18 @@ const STEPS = [
       if (!done().approve) { const c = await rupaPending(); if (c) await app.post(`/holder/consents/${c.id}/approve`, { otp: '482913' }); mark('approve'); }
       await as('holder', 'H1'); await nav('/landholder?tab=permissions');
     } },
-  { t: 'The bank fetches a signed answer', x: 'One call returns only the allowed fields, stamped with the record version and signed ES256. It says “is the applicant the recorded holder: yes” without revealing anyone else’s name. The consent is single use.',
+  { t: 'The bank fetches a signed answer', x: 'The Department returns only the allowed fields, stamped with the record version and digitally signed. It says “is the applicant the recorded holder: yes” without revealing anyone else’s name. The consent is single use.',
     run: async () => {
       const d = await builderKey('L1');
       const c = d.requests.find(r => r.artefactId && r.ulpin === 'AS08NL3104G318');
       if (!done().fetch && c) { const r = await v1(store.key, 'GET', `/records/${c.ulpin}?consent=${c.artefactId}`); store.lastResp = { label: 'Signed record', ...r }; mark('fetch'); }
       await nav('/builder');
     } },
-  { t: 'Anyone can check the signature', x: 'The public key is at /.well-known/jwks.json. Press “Verify signature”, then “Change one value, then verify”: one edited character and the check fails. A forged land record cannot pass.',
+  { t: 'Anyone can check the signature', x: 'The Department publishes its public key, so anyone can check an answer. Press “Verify signature”, then “Change one value, then verify”: one edited character and the check fails. A forged land record cannot pass.',
     run: async () => { await builderKey('L1'); await nav('/builder'); } },
   { t: 'Rupa sees who looked', x: 'Every answer served about her land leaves a free receipt in her app: who, when, for what. She can withdraw a standing permission with one tap.',
     run: async () => { await as('holder', 'H1'); await nav('/landholder?tab=viewed'); } },
-  { t: 'A fintech tries to search by name', x: 'KhetiCredit (demo fintech) calls the API with a person’s name. The gateway has no such query: it refuses with HTTP 403 and the licence moves up the ladder from Active to Warned.',
+  { t: 'A fintech tries to search by name', x: 'KhetiCredit (demo fintech) tries to search land by a person’s name. The gateway has no such search: it refuses, and the licence moves up the ladder from Active to Warned.',
     run: async () => {
       await builderKey('L3');
       if (!done().mis) { const r = await v1(store.key, 'GET', '/search?name=Rupa%20Gogoi'); store.lastResp = { label: 'Name search', ...r }; mark('mis'); }

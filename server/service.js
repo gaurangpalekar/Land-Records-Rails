@@ -15,7 +15,7 @@ function rateOk(w, l) {
 function gate(w, licId) {
   const L = C.lic(w, licId);
   if (!L) return err(401, 'unauthenticated', 'Unknown API key.');
-  if (L.status === 'Sandbox') return err(403, 'not_certified', 'This key is in the sandbox. Pass certification (POST /api/v1/sandbox/certify) before calling live endpoints.');
+  if (L.status === 'Sandbox') return err(403, 'not_certified', 'This licence is still in the sandbox. Pass the certification tests before making live requests.');
   if (L.status === 'Suspended') { C.audit(w, { actor: licId, action: 'call', result: 'refused: licence suspended' }); return err(403, 'licence_suspended', 'Licence suspended. Contact the Land Data Rails Unit.'); }
   return null;
 }
@@ -137,7 +137,7 @@ function fetchRecord(w, licId, ulpin, artefactId) {
   if (!c.artefact.parcels.includes(p.ulpin)) return refuse('This consent does not cover that parcel.');
   if (!C.verify(c.artefact, c.signature)) return refuse('Consent signature failed verification.');
   if (D.PURPOSES[c.purpose].kind === 'one-time' && c.first_fetch) return refuse('Single-use consent already used.', 'consent_used');
-  if (c.purpose === 'P05') return refuse('Title history is served by GET /api/v1/history/{ulpin}.', 'wrong_endpoint');
+  if (c.purpose === 'P05') return refuse('A title-history consent is used through the Time Machine, not for a record fetch.', 'wrong_endpoint');
   C.advance(w, 60e3);
   const t = C.now(w);
   const resp = {

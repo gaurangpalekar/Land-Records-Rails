@@ -6,14 +6,13 @@ import * as holder from './pages/holder.js';
 import * as builder from './pages/builder.js';
 import * as dept from './pages/dept.js';
 import * as tm from './pages/tm.js';
-import * as dev from './pages/dev.js';
 import * as about from './pages/about.js';
 import * as tour from './tour.js';
 
-const routes = { '/': home, '/sign-in': signin, '/landholder': holder, '/builder': builder, '/department': dept, '/time-machine': tm, '/developers': dev, '/about': about };
-const titles = { '/': 'Land Record Rails · Assam', '/sign-in': 'Sign in', '/landholder': 'Landholder app', '/builder': 'Builder portal', '/department': 'Department console', '/time-machine': 'Time Machine', '/developers': 'Developers', '/about': 'About this pilot' };
+const routes = { '/': home, '/sign-in': signin, '/landholder': holder, '/builder': builder, '/department': dept, '/time-machine': tm, '/about': about };
+const titles = { '/': 'Land Record Rails · Assam', '/sign-in': 'Sign in', '/landholder': 'Landholder app', '/builder': 'Builder portal', '/department': 'Department console', '/time-machine': 'Time Machine', '/about': 'About this pilot' };
 let current = home;
-const notFound = { render: async () => `<section class="wrap pad"><p class="lbl">404</p><h1>That page does not exist</h1><p class="mute">The link may be mistyped or out of date.</p><div class="row" style="margin-top:16px"><a class="btn pri" href="/" data-link>Go to the home page</a><a class="btn" href="/developers" data-link>API reference</a></div></section>` };
+const notFound = { render: async () => `<section class="wrap pad"><p class="lbl">404</p><h1>That page does not exist</h1><p class="mute">The link may be mistyped or out of date.</p><div class="row" style="margin-top:16px"><a class="btn pri" href="/" data-link>Go to the home page</a><a class="btn" href="/time-machine" data-link>Time Machine</a></div></section>` };
 
 export async function navigate(url, { replace = false, keepScroll = false } = {}) {
   if (replace) history.replaceState(null, '', url); else history.pushState(null, '', url);
@@ -46,6 +45,15 @@ export function labelTables(root = document) {
 }
 window.__label = labelTables;
 
+function themeLabel() {
+  const root = document.documentElement, b = document.getElementById('themeBtn'); if (!b) return;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  b.classList.toggle('is-dark', dark);
+  const l = dark ? 'Switch to light theme' : 'Switch to dark theme'; b.setAttribute('aria-label', l); b.title = l;
+}
+themeLabel();
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', themeLabel);
+
 function header() {
   const s = store.session;
   $('#clock').textContent = s.clockText;
@@ -64,7 +72,14 @@ const globalActions = {
   go: d => navigate(d.v),
   whoMenu: () => $('#who').classList.toggle('open'),
   signOut: async () => { await app.post('/logout'); toast('Signed out.'); navigate('/'); },
-  reset: async () => { await app.post('/demo/reset'); store.lastResp = null; store.key = null; tour.resetDone(); toast('New sandbox started: fresh pilot day, new API keys.'); render(); },
+  theme: () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    themeLabel(); return false;
+  },
+  reset: async () => { await app.post('/demo/reset'); store.lastResp = null; store.key = null; tour.resetDone(); toast('New sandbox started: a fresh pilot day.'); render(); },
   clock3: async () => { const r = await app.post('/demo/clock', { days: 3 }); toast('Three days later: ' + r.body.clockText + '. Short consents have expired.'); render(); },
   quickSignIn: async d => {
     const next = location.pathname;
@@ -78,6 +93,7 @@ document.addEventListener('click', async e => {
   if (a && !e.metaKey && !e.ctrlKey && a.origin === location.origin) { e.preventDefault(); $('#mainnav').classList.remove('open'); $('#who').classList.remove('open'); navigate(a.pathname + a.search + a.hash); return; }
   if (!e.target.closest('#who')) $('#who').classList.remove('open');
   const el = e.target.closest('[data-act]'); if (!el) return;
+  if (el.tagName === 'A') e.preventDefault();
   const name = el.dataset.act;
   const fn = current.actions?.[name] || tour.actions[name] || globalActions[name];
   if (!fn) return;

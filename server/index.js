@@ -36,7 +36,7 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'no_route', message:
 // static site and client-side routes
 const pub = path.join(__dirname, '..', 'public');
 app.use(express.static(pub, { maxAge: '1h', index: false }));
-const pages = ['/', '/sign-in', '/landholder', '/builder', '/department', '/time-machine', '/developers', '/about'];
+const pages = ['/', '/sign-in', '/landholder', '/builder', '/department', '/time-machine', '/about'];
 app.get(pages, session, (req, res) => res.sendFile(path.join(pub, 'index.html')));
 app.use((req, res) => res.status(404).sendFile(path.join(pub, 'index.html')));
 

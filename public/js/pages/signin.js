@@ -19,7 +19,7 @@ export async function render() {
       : `<h3>Which landholder are you?</h3><p class="mute">In the pilot you type your mobile number. Here, pick a sample landholder.</p>
          <div class="pick">${ref.holders.map(h => `<button data-act="pickHolder" data-v="${h.id}"><span><b>${esc(h.name)}</b><br><span class="tiny mute">${esc(h.village)}, ${esc(h.district)} · ${esc(h.mobile)}</span></span><span aria-hidden="true">→</span></button>`).join('')}</div>`;
   } else if (st.as === 'builder') {
-    body = `<h3>Which organisation?</h3><p class="mute">In the pilot this is the organisation’s console login. Each gets an API key for your sandbox.</p>
+    body = `<h3>Which organisation?</h3><p class="mute">In the pilot this is the organisation’s console login. Each is connected to the gateway inside your sandbox.</p>
       <div class="pick">${ref.licensees.map(l => `<button data-act="pickBuilder" data-v="${l.id}"><span><b>${esc(l.name)}</b><br><span class="tiny mute">${esc(l.kind)} · ${l.purposes.map(p => esc(ref.purposes[p].name)).join(', ')}</span></span><span aria-hidden="true">→</span></button>`).join('')}</div>`;
   } else {
     body = `<h3>Department sign-in</h3><p class="mute">Officers of the Land Data Rails Unit and Circle Offices. In the pilot this uses government single sign-on.</p>

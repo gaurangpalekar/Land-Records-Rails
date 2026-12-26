@@ -43,7 +43,7 @@ export async function render() {
       <h1>One licence for every builder. The landholder decides who sees their land.</h1>
       <p class="lead">Banks, startups and government apps read Assam’s land record through one gateway, on identical terms, only after the holder says yes. Every answer is signed, every access is logged, and a Time Machine rebuilds any plot’s record back to 1996.</p>
       <div class="ctas"><button class="pri" data-act="tourStart">Take the 3-minute tour</button><a class="btn" href="/sign-in" data-link>Try it yourself</a></div>
-      <p class="tiny mute">You get your own sandbox with its own API keys. Real Assam villages, land units and classes; invented people and organisations.</p>
+      <p class="tiny mute">You get your own private sandbox. Real Assam villages, land units and classes; invented people and organisations.</p>
     </div>
     <div>${flowSVG()}</div>
   </div>
@@ -68,7 +68,7 @@ export async function render() {
     <h2>Three ways in</h2>
     <div class="grid3 aud" style="margin-top:22px">
       <div class="card"><h3>Landholders</h3><p>Approve or refuse requests, see every access, withdraw, get alerts when anyone files an application on your plot, and trace your family’s land back to 1996.</p><a class="btn pri" href="/landholder" data-link>Open the landholder app</a></div>
-      <div class="card"><h3>Banks, startups and apps</h3><p>Get an API key, pass the sandbox tests, ask for consent and receive signed answers you can verify against the Department’s public key.</p><a class="btn" href="/builder" data-link>Open the builder portal</a></div>
+      <div class="card"><h3>Banks, startups and apps</h3><p>Sign one licence, pass the sandbox tests, ask the holder for consent and receive signed answers that anyone can verify.</p><a class="btn" href="/builder" data-link>Open the builder portal</a></div>
       <div class="card"><h3>The Department</h3><p>See the public register of licensees, misuse alerts and penalties, officer reviews for protected land, complaints and a tamper-evident audit log.</p><a class="btn" href="/department" data-link>Open the console</a></div>
     </div></div></section>
 
@@ -84,16 +84,17 @@ export async function render() {
     </div></div></section>
 
   <section class="band"><div class="wrap grid2" style="align-items:center">
-    <div><h2>Call the API in a minute</h2><p class="mute">Your sandbox has its own keys on the builder page. Every answer carries an ES256 signature you can check against <a href="/.well-known/jwks.json">the published key</a>.</p><a class="btn" href="/developers" data-link>Read the API reference</a></div>
-    <pre>curl ${esc(origin)}/api/v1/parcels/AS08NL3104G318/facts \\
-  -H "Authorization: Bearer lrr_test_l1_…"
-
-{
-  "ulpin": "AS08NL3104G318",
-  "location": "Lakhimpur · North Lakhimpur circle · Bagalijan · dag 318",
-  "area": "1B-2K-5L",
-  "land_class": "Sali (salitoli)",
-  "tier": 0,
-  "note": "Tier 0 carries no names."
-}</pre></div></section>`;
+    <div><h2>An answer a bank can trust</h2><p class="mute">The builder gets only what the purpose allows, stamped with the time of the record and signed by the Department. Change a single character and the signature check fails, so a forged extract cannot pass.</p>
+      <div class="row"><button class="pri" data-act="quickSignIn" data-role="builder" data-v="L1">Try it as a bank</button><a class="btn" href="/about" data-link>What is real here</a></div></div>
+    <div class="card answer"><div class="row between" style="margin-bottom:10px"><b>Crop-loan land check</b><span class="tag ok">Signed</span></div>
+      <table class="kvt"><tbody>
+        <tr><th scope="row">Plot</th><td>Bagalijan, North Lakhimpur circle · dag 318</td></tr>
+        <tr><th scope="row">Area</th><td>1 bigha 2 katha 5 lessa <span class="mute">(0.19 ha)</span></td></tr>
+        <tr><th scope="row">Land class</th><td>Sali (salitoli)</td></tr>
+        <tr><th scope="row">Applicant is a recorded holder</th><td>Yes</td></tr>
+        <tr><th scope="row">Recorded charges</th><td>None</td></tr>
+        <tr><th scope="row">Pending applications</th><td>None</td></tr>
+      </tbody></table>
+      <p class="tiny mute" style="margin:12px 0 0">Faithful copy of the Department’s record at 12 Jul 2027, 09:37. Not a guarantee of title. Shared with the holder’s consent, single use.</p></div>
+  </div></section>`;
 }

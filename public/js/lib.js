@@ -1,7 +1,6 @@
 // Shared helpers for the site.
 export const $ = s => document.querySelector(s);
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const J = o => esc(JSON.stringify(o, null, 2));
 export const pct = x => x == null ? '–' : Math.round(x * 100) + '%';
 
 export async function http(method, url, body, headers = {}) {
@@ -36,7 +35,6 @@ export function toast(msg, ms = 3200) {
 }
 
 export const statusTag = s => `<span class="tag ${{ Active: 'ok', Pending: 'warn', Warned: 'warn', Throttled: 'warn', Sandbox: '', Suspended: 'bad', Refused: 'bad', Withdrawn: 'bad', Expired: '', Released: 'ok', Waiting: 'warn', Open: 'warn', Resolved: 'ok' }[s] ?? ''}">${esc(s)}</span>`;
-export const httpTag = s => `<span class="tag ${s < 300 ? 'ok' : s === 202 ? 'warn' : 'bad'}">HTTP ${s}</span>`;
 export const gradeTag = g => `<span class="tag ${{ A: 'ok', B: 'ok', C: 'warn', D: 'bad' }[g]}">Grade ${g}</span>`;
 export const GRADE = { A: 'Every event matched to an official source and checked by two readers', B: 'Sources found; one link bridged by a documented crosswalk', C: 'Partial: gaps marked, not filled', D: 'Contradiction: sent to an officer' };
 export const qs = () => Object.fromEntries(new URLSearchParams(location.search));

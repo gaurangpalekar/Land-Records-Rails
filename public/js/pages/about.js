@@ -25,7 +25,7 @@ export async function render() {
   </div>
   <h2 style="margin-top:40px">The policy in six lines</h2>
   <ol class="small" style="max-width:72ch;line-height:1.7">
-    <li><b>One licence, equal terms.</b> Banks, fintechs, legal-tech and government apps sign the same licence and use the same API. The register is public.</li>
+    <li><b>One licence, equal terms.</b> Banks, fintechs, legal-tech and government apps sign the same licence and connect to the same gateway. The register is public.</li>
     <li><b>Four tiers.</b> Tier 0 parcel facts with no names are free. Tier 1 needs the holder’s consent. Tier 2 is statutory access for officers and courts. Tier 3 is the Time Machine.</li>
     <li><b>A closed list of purposes.</b> Each fixes the fields that may be asked for and the longest access. No search by a person’s name, ever.</li>
     <li><b>Liability that matches reality.</b> The Department answers for a faithful, signed copy of its record at a stated time, not for the title itself.</li>
@@ -33,7 +33,7 @@ export async function render() {
     <li><b>Measured on the people it is for.</b> Lender land-check time, small-holder reach against their 85.6% share, and consent integrity, published monthly.</li>
   </ol>
   <h2 style="margin-top:40px">How it is built</h2>
-  <p class="small" style="max-width:72ch">Node.js and Express with SQLite. Each visitor gets an isolated sandbox with its own clock, keys and audit chain, cleared after 48 hours. Answers are signed ES256 with a key published as a JWKS. The audit log is a SHA-256 hash chain. The front end is plain JavaScript under a strict content security policy. Sixth Schedule areas (Karbi Anglong, West Karbi Anglong, Dima Hasao and BTR) are out of scope.</p>
+  <p class="small" style="max-width:72ch">Node.js and Express with SQLite. Each visitor gets an isolated sandbox with its own clock, keys and audit chain, cleared after 48 hours. Answers are digitally signed, and anyone can check them against the Department’s published key. The audit log is a SHA-256 hash chain. The front end is plain JavaScript under a strict content security policy. Sixth Schedule areas (Karbi Anglong, West Karbi Anglong, Dima Hasao and BTR) are out of scope.</p>
   <p class="tiny mute" style="margin-top:30px">ICH Policy Hackathon 2027 · Problem Statement 2, “Land records as public rails”. Not an official Government of Assam service.</p>
   </section>`;
 }

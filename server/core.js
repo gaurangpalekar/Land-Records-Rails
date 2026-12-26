@@ -32,7 +32,7 @@ function createWorld() {
       db.prepare('INSERT INTO pending_apps (id, world, parcel, type, by, filed, ref) VALUES (?, ?, ?, ?, ?, ?, ?)').run(rid('PA'), id, p.id, a.type, a.by, a.filed, a.ref);
   });
   tx();
-  audit(id, { actor: 'SYSTEM', action: 'pilot start', result: 'licence terms in force; signing key published at /.well-known/jwks.json' });
+  audit(id, { actor: 'SYSTEM', action: 'pilot start', result: 'licence terms in force; Department signing key published' });
   return id;
 }
 function worldExists(id) { return !!(id && db.prepare('SELECT 1 FROM worlds WHERE id = ?').get(id)); }
