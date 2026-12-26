@@ -1,0 +1,20 @@
+{
+  "name": "land-record-rails",
+  "version": "1.0.0",
+  "description": "Working pilot of consent-based access to Assam land records (ICH Policy Hackathon 2027, PS2)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.22.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true
+}

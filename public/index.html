@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land Record Rails · Assam</title>
+<meta name="description" content="A working pilot of consent-based access to Assam's land records: one licence for every builder, the landholder in control, signed answers, a hash-chained audit log and a Time Machine back to 1996.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Noto+Sans+Bengali:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a href="/" class="brand" data-link>
+      <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="var(--acc)"/><path d="M7 25 L14 9 L27 13 L24 26 Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 9 L17 26 M9.5 19 L25.5 19.5" stroke="#fff" stroke-width="1.4" opacity=".8"/></svg>
+      <span>Land Record Rails<small>Assam pilot</small></span>
+    </a>
+    <nav class="main" id="mainnav" aria-label="Main">
+      <a href="/landholder" data-link>Landholders</a>
+      <a href="/builder" data-link>Banks &amp; startups</a>
+      <a href="/department" data-link>Department</a>
+      <a href="/time-machine" data-link>Time Machine</a>
+      <a href="/developers" data-link>Developers</a>
+    </nav>
+    <div class="who" id="who"></div>
+    <button class="menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="demo-strip"><div class="wrap"><span>Pilot demo with invented people and organisations · your own sandbox</span><span class="clock">Demo date <b id="clock">…</b> <button class="link" data-act="clock3">+3 days</button> <button class="link" data-act="reset">Reset</button></span></div></div>
+</header>
+<main id="app" tabindex="-1"><div class="wrap pad"><p class="mute">Loading…</p></div></main>
+<footer class="site">
+  <div class="wrap cols">
+    <div><b>Land Record Rails</b><p>A working model of the Land Record Access Licence proposed for the Government of Assam’s Revenue &amp; Disaster Management Department, ICH Policy Hackathon 2027, Problem Statement 2.</p></div>
+    <div><b>Explore</b><a href="/landholder" data-link>Landholder app</a><a href="/builder" data-link>Builder portal</a><a href="/department" data-link>Department console</a><a href="/time-machine" data-link>Time Machine</a></div>
+    <div><b>Build</b><a href="/developers" data-link>API reference</a><a href="/.well-known/jwks.json">Public signing key</a><a href="/about" data-link>What is real here</a></div>
+  </div>
+  <div class="wrap fine">All landholders, plots, order numbers and organisations are invented. Village names, land units and land classes are real. Not an official Government of Assam service.</div>
+</footer>
+<div id="tour" aria-live="polite"></div>
+<div id="toast" aria-live="polite"></div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
